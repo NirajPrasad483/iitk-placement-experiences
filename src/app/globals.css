@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the .dark class on <html> (set by the theme toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours that must look the same in light and dark mode */
+@theme {
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-on-accent: #ffffff;
+  --color-page: #f6f7fb;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/*
+  Dark mode: instead of adding dark: classes to every page, we swap the colour
+  values the whole site already uses. "white" becomes the card colour, the slate
+  scale flips (light text, dark borders), and pale tints become soft glows.
+*/
+.dark {
+  color-scheme: dark;
+  --color-page: #070b16;
+  --color-white: #0f1626;
+
+  --color-slate-50: #141d31;
+  --color-slate-100: #1a2440;
+  --color-slate-200: #233050;
+  --color-slate-300: #33415f;
+  --color-slate-400: #6b7a96;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #aab6c9;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+
+  --color-indigo-50: rgb(99 102 241 / 0.16);
+  --color-indigo-100: rgb(99 102 241 / 0.3);
+  --color-indigo-300: rgb(129 140 248 / 0.55);
+  --color-indigo-500: #818cf8;
+  --color-indigo-600: #8b93fa;
+  --color-indigo-700: #a5b4fc;
+
+  --color-red-50: rgb(239 68 68 / 0.14);
+  --color-red-300: rgb(248 113 113 / 0.45);
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-rose-50: rgb(244 63 94 / 0.14);
+  --color-rose-700: #fda4af;
+  --color-emerald-50: rgb(16 185 129 / 0.14);
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-amber-50: rgb(245 158 11 / 0.14);
+  --color-amber-200: rgb(245 158 11 / 0.35);
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+
+  --color-accent: #6366f1;
+  --color-accent-hover: #5458e8;
+}
+
+body {
+  background-color: var(--color-page);
+  /* soft glow at the top of every page */
+  background-image: radial-gradient(60rem 28rem at 50% -12rem, rgb(99 102 241 / 0.10), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--color-slate-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-image: radial-gradient(60rem 28rem at 50% -12rem, rgb(99 102 241 / 0.18), transparent 70%);
+}
+
+/* Smooth colour change when switching themes */
+body, header, main, article, a, button, input, select, textarea {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+}
+
+/* Keep line breaks people typed in long answers */
+.prose-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
